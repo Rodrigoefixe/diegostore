@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiegoStore - Compra Oficial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #eef2f7, #dbe6f6);
+      margin: 0;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    label { color: #374151; font-size: 0.9rem; }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px 0;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1e40af; }
+    .hidden { display: none; }
+    .box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .success { background: #ecfdf5; border: 1px solid #10b981; }
+    .payment { background: #fef3c7; border: 1px solid #f59e0b; }
+  </style>
+</head>
+<body>
+
+<header>
+  DiegoStore - Compra Oficial
+</header>
+
+<div class="container">
+
+  <h2>Configura o teu Diego</h2>
+
+  <label>Marca do Diego</label>
+  <select id="marca">
+    <option value="">Seleciona</option>
+    <option value="10000">BMW Diego</option>
+    <option value="20000">Ferrari Diego</option>
+    <option value="5000">Fiat Diego</option>
+    <option value="15000">Tesla Diego</option>
+  </select>
+
+  <label>Modelo</label>
+  <select id="modelo">
+    <option value="">Seleciona</option>
+    <option value="1000">Base</option>
+    <option value="3000">Sport</option>
+    <option value="7000">Ultra</option>
+  </select>
+
+  <label>Extras</label>
+  <select id="extras">
+    <option value="0">Sem extras</option>
+    <option value="500">Modo turbo</option>
+    <option value="800">Inteligência artificial</option>
+    <option value="1200">Modo invisível</option>
+  </select>
+
+  <label>Método de pagamento</label>
+  <select id="pagamentoMetodo">
+    <option>MB Way</option>
+    <option>Cartão</option>
+    <option>Dinheiro (suspeito)</option>
+  </select>
+
+  <label>Nome</label>
+  <input type="text" id="nome">
+
+  <button onclick="processar()">Finalizar Compra</button>
+
+  <div id="resultado" class="hidden box success"></div>
+  <div id="pagamento" class="hidden box payment"></div>
+</div>
+
+<script>
+function processar() {
+  const marca = document.getElementById('marca');
+  const modelo = document.getElementById('modelo');
+  const extras = document.getElementById('extras');
+  const nome = document.getElementById('nome').value;
+
+  if (!marca.value || !modelo.value || !nome) {
+    alert('Preenche tudo');
+    return;
+  }
+
+  const total = Number(marca.value) + Number(modelo.value) + Number(extras.value);
+
+  document.getElementById('resultado').classList.remove('hidden');
+  document.getElementById('resultado').innerHTML = `
+    <strong>Resumo da compra</strong><br><br>
+    Cliente: ${nome}<br>
+    Produto: ${marca.options[marca.selectedIndex].text} - ${modelo.options[modelo.selectedIndex].text}<br>
+    Extras: ${extras.options[extras.selectedIndex].text}
+  `;
+
+  document.getElementById('pagamento').classList.remove('hidden');
+  document.getElementById('pagamento').innerHTML = `
+    <strong>Total:</strong> ${total}€<br><br>
+    <button onclick="finalizar()">Pagar</button>
+  `;
+}
+
+function finalizar() {
+  alert('Compra concluída!');
+}
+</script>
+
+</body>
+</html>
